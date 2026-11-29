@@ -38,3 +38,6 @@ element. "Next U" switches the role of U1 between `button` and `searchbox`.
 | R3c | `Text`, `accessibilityRole="search"` (control) | Static Text, Search Field | Static Text, Search Field |
 | U1 | `View`, `role` `searchbox`, then `button`, `searchbox`, `button` | Search Field, Button, Search Field, Button | none, Button, none, Button |
 
+On Android, `role="searchbox"` and `accessibilityRole="search"` give the
+same result: every case above has the `android.widget.EditText` class in an
+`adb shell uiautomator dump`.
