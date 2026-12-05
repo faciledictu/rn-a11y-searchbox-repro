@@ -1,14 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
-// On iOS `role="searchbox"` gets no accessibility trait, while
-// `accessibilityRole="search"` gets Search Field. Each case has a control
-// next to it that differs only in that prop.
-//
-// Inspect with Accessibility Inspector (the Traits of each element); the
-// README lists the expected and actual traits. The labels avoid the word
-// "search", so the trait can be told apart by ear with VoiceOver.
-
 const box = { padding: 6, borderWidth: 1, borderColor: '#888' } as const;
 const field = { ...box, minHeight: 36 } as const;
 

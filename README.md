@@ -2,15 +2,10 @@
 
 ![Build](https://github.com/faciledictu/rn-a11y-searchbox-repro/workflows/Pre%20Merge%20Checks/badge.svg)
 
-On iOS, `role="searchbox"` gets no accessibility trait (React Native 0.88.0,
-new architecture), while `accessibilityRole="search"` gets Search Field.
-`fromString` in `accessibilityPropsConversions.h` maps `search` to the Search
-Field trait but has no `searchbox`. The old architecture maps both
-(`RCTViewManager.m`).
-
-One screen, [`ReproducerApp/App.tsx`](ReproducerApp/App.tsx). Each case has a
-control next to it that differs only in `role="searchbox"` against
-`accessibilityRole="search"`. The labels avoid the word "search".
+On iOS, `role="searchbox"` gets no accessibility trait, while
+`accessibilityRole="search"` gets Search Field (React Native 0.88.0, new
+architecture). Each case in [`App.tsx`](ReproducerApp/App.tsx) has a control
+next to it with `accessibilityRole="search"`.
 
 ## Run
 
@@ -38,6 +33,4 @@ element. "Next U" switches the role of U1 between `button` and `searchbox`.
 | R3c | `Text`, `accessibilityRole="search"` (control) | Static Text, Search Field | Static Text, Search Field |
 | U1 | `View`, `role` `searchbox`, then `button`, `searchbox`, `button` | Search Field, Button, Search Field, Button | none, Button, none, Button |
 
-On Android, `role="searchbox"` and `accessibilityRole="search"` give the
-same result: every case above has the `android.widget.EditText` class in an
-`adb shell uiautomator dump`.
+Android is not affected: every case has the `android.widget.EditText` class.
